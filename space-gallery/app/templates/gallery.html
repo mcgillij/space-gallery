@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Space Gallery — Cosmic Images{% endblock %}
+
+{% block content %}
+    {% for image in images %}
+    <article class="space-image">
+        <img src="{{ image.url }}" alt="{{ image.title }}" loading="lazy">
+        <div class="image-info">
+            <h2>{{ image.title }}</h2>
+            <p>{{ image.description }}</p>
+            <div class="image-meta">
+                <span class="source-badge {{ 'nasa' if image.source_name == 'nasa_apod' else 'unsplash' }}">
+                    {{ image.source_name }}
+                </span>
+                <span>{{ image.width }}×{{ image.height }}</span>
+                <span>{{ image.fetched_at.strftime('%Y-%m-%d') }}</span>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+
+    {% if has_more %}
+    <div hx-get="/gallery?page={{ page + 1 }}"
+         hx-trigger="revealed"
+         hx-swap="afterend">
+        <div class="loading">Loading more images...</div>
+    </div>
+    {% endif %}
+
+    {% if not images %}
+    <div style="text-align:center; padding:4rem 1rem; color:#5a5a7a;">
+        <p>No images yet. Run a reconcile to fetch some!</p>
+        <form hx-post="/admin/reconcile" hx-target="#status" hx-swap="outerHTML">
+            <button type="submit" style="margin-top:1rem; padding:0.5rem 1.5rem; background:#2a2a4a; color:#c0c0d8; border:1px solid #3a3a5a; border-radius:6px; cursor:pointer;">
+                Reconcile Now
+            </button>
+        </form>
+    </div>
+    <div id="status"></div>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.space-image').forEach(function(el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+    }, Math.random() * 300);
+});
+</script>
+{% endblock %}

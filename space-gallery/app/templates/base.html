@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Space Gallery{% endblock %}</title>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a14;
+            color: #e0e0e8;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+            border-bottom: 1px solid #1a1a2e;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: #c0c0d8;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: #6a6a8a;
+            margin-top: 0.25rem;
+        }
+
+        .gallery-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        article.space-image {
+            background: #12121e;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        article.space-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-info { padding: 1rem 1.25rem 1.25rem; }
+        .image-info h2 { font-size: 1.1rem; color: #d0d0e8; margin-bottom: 0.5rem; }
+        .image-info p { font-size: 0.9rem; color: #8a8aa0; line-height: 1.7; }
+
+        .image-meta {
+            display: flex; gap: 1rem; margin-top: 0.75rem;
+            font-size: 0.75rem; color: #5a5a7a;
+        }
+        .image-meta a { color: #6a8aff; text-decoration: none; }
+
+        .source-badge {
+            display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px;
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .source-badge.nasa { background: #1a3a6a; color: #8ab4ff; }
+        .source-badge.unsplash { background: #2a1a3a; color: #c08aff; }
+
+        .loading { text-align: center; padding: 2rem; color: #5a5a7a; font-size: 0.9rem; }
+
+        footer {
+            text-align: center; padding: 2rem 1rem; color: #3a3a5a; font-size: 0.75rem;
+        }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1>✦ SPACE GALLERY</h1>
+        <p>Inspiring images from the cosmos</p>
+    </header>
+
+    <main class="gallery-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>Space Gallery — Images sourced from configurable APIs</footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

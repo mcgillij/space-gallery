@@ -1,0 +1,15 @@
+services:
+  space-gallery:
+    build: ./space-gallery
+    ports:
+      - "8001:8000"
+    volumes:
+      - gallery-data:/app/data          # SQLite DB
+      - gallery-cache:/app/cache        # Cached images (future)
+    env_file:
+      - ./space-gallery/.env
+    restart: unless-stopped
+
+volumes:
+  gallery-data:
+  gallery-cache:
